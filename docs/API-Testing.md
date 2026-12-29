@@ -64,6 +64,28 @@ Status: 403 Forbidden
 
 ![HRD Forbidden](screenshots/10-hrd-forbidden.png)
 
-### 5. Kesimpulan
+## 5. Pengujian Endpoint Me
+
+### Mengambil Data User dengan Token
+![Me Success](screenshots/11-me-success.png)
+
+### Mengakses Endpoint Tanpa Token
+![Me Unauthorized](screenshots/12-me-unauthorized.png)
+
+## 6. Pengujian Registrasi User
+
+### Registrasi Berhasil
+![Register Success](screenshots/13-register-success.png)
+
+### Registrasi dengan Email Duplikat
+![Register Duplicate Email](screenshots/14-register-duplicate-email.png)
+
+### Registrasi dengan Password Tidak Cocok
+![Register Password Mismatch](screenshots/15-register-password-mismatch.png)
+
+### Registrasi dengan Role Tidak Valid
+![Register Invalid Role](screenshots/16-register-invalid-role.png)
+
+### 7. Kesimpulan
 
 Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport dan middleware role berhasil berjalan sesuai skenario. Pengguna dapat mengakses endpoint sesuai role masing-masing, sedangkan akses ke endpoint dengan role yang tidak sesuai ditolak oleh sistem.    
