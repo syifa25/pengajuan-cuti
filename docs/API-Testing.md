@@ -1,7 +1,7 @@
 # Dokumentasi Pengujian API
 ## Sistem Pengajuan Cuti Karyawan
 
-### 1. Informasi Pengujian
+## 1. Informasi Pengujian
 
 - Framework: Laravel 13
 - Autentikasi: Laravel Passport
@@ -86,6 +86,74 @@ Status: 403 Forbidden
 ### Registrasi dengan Role Tidak Valid
 ![Register Invalid Role](screenshots/16-register-invalid-role.png)
 
-### 7. Kesimpulan
+## 7. Pengujian CRUD Jenis Cuti (`leave_types`)
 
-Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport dan middleware role berhasil berjalan sesuai skenario. Pengguna dapat mengakses endpoint sesuai role masing-masing, sedangkan akses ke endpoint dengan role yang tidak sesuai ditolak oleh sistem.    
+### 7.1 Mengambil Semua Data Jenis Cuti
+Method: GET
+Endpoint: `/api/leave-types`
+Status: 200 OK
+
+![Get Leave Types](screenshots/17-leave-types-index.png)
+
+### 7.2 Menambahkan Jenis Cuti
+Method: POST
+Endpoint: `/api/leave-types`
+Status: 201 Created
+
+![Store Leave Type](screenshots/18-leave-types-store.png)
+
+### 7.3 Mengambil Data Berdasarkan ID
+Method: GET
+Endpoint: `/api/leave-types/{id}`
+Status: 200 OK
+
+![Show Leave Type](screenshots/19-leave-types-show.png)
+
+### 7.4 Memperbarui Jenis Cuti
+Method: PUT
+Endpoint: `/api/leave-types/{id}`
+Status: 200 OK
+
+![Update Leave Type](screenshots/20-leave-types-update.png)
+
+### 7.5 Menghapus Jenis Cuti
+Method: DELETE
+Endpoint: `/api/leave-types/{id}`
+Status: 200 OK
+
+![Delete Leave Type](screenshots/21-leave-types-destroy.png)
+
+### 7.6 Validasi Nama Wajib Diisi
+Method: POST
+Status: 422 Unprocessable Entity
+
+![Validation Name](screenshots/22-leave-types-validation-name.png)
+
+### 7.7 Validasi Kuota Minimal Nol
+Method: POST
+Status: 422 Unprocessable Entity
+
+![Validation Quota](screenshots/23-leave-types-validation-quota.png)
+
+### 7.8 Validasi Kuota Harus Integer
+Method: POST
+Status: 422 Unprocessable Entity
+
+![Validation Integer](screenshots/24-leave-types-validation-integer.png)
+
+### 7.9 Validasi Saat Memperbarui Data
+Method: PUT
+Status: 422 Unprocessable Entity
+
+![Validation Update](screenshots/25-leave-types-validation-update.png)
+
+### 7.10 Data Jenis Cuti Tidak Ditemukan
+Method: GET
+Endpoint: `/api/leave-types/999`
+Status: 404 Not Found
+
+![Leave Type Not Found](screenshots/26-leave-types-not-found.png)
+
+## 8. Kesimpulan
+
+Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport dan middleware role berhasil berjalan sesuai skenario. Pengguna dapat mengakses endpoint sesuai role masing-masing, sedangkan akses ke endpoint dengan role yang tidak sesuai ditolak oleh sistem.
