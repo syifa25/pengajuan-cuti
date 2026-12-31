@@ -7,6 +7,10 @@ use App\Http\Controllers\Api\LeaveTypeController;
 use App\Http\Controllers\Api\LeaveRequestController;
 use App\Http\Controllers\Api\LeaveBalanceController;
 use App\Http\Controllers\Api\HolidayController;
+use App\Http\Controllers\Api\ApprovalController;
+
+
+Route::apiResource('approvals', ApprovalController::class);
 
 Route::apiResource('holidays', HolidayController::class);
 
