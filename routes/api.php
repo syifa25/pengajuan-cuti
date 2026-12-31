@@ -5,6 +5,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LeaveTypeController;
 use App\Http\Controllers\Api\LeaveRequestController;
+use App\Http\Controllers\Api\LeaveBalanceController;
+
+Route::apiResource('leave-balances', LeaveBalanceController::class);
 
 Route::apiResource('leave-requests', LeaveRequestController::class);
 
