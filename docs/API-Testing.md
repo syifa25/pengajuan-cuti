@@ -335,6 +335,59 @@ Status: 404 Not Found
 
 ![Holiday Not Found](screenshots/51-holidays-not-found.png)
 
-## 11. Kesimpulan
+## 11. Pengujian CRUD Persetujuan (approvals)
+
+### 11.1 Menampilkan Seluruh Persetujuan
+- Method: GET
+- Endpoint: `/api/approvals`
+- Hasil: Berhasil menampilkan seluruh data persetujuan dengan status 200 OK.
+
+![Daftar Persetujuan](screenshots/52-approvals-index.png)
+
+### 11.2 Menambahkan Persetujuan
+- Method: POST
+- Endpoint: `/api/approvals`
+- Hasil: Berhasil menambahkan data persetujuan dengan status 201 Created.
+
+![Tambah Persetujuan](screenshots/53-approvals-store.png)
+
+### 11.3 Menampilkan Detail Persetujuan
+- Method: GET
+- Endpoint: `/api/approvals/{id}`
+- Hasil: Berhasil menampilkan detail persetujuan dengan status 200 OK.
+
+![Detail Persetujuan](screenshots/54-approvals-show.png)
+
+### 11.4 Memperbarui Persetujuan
+- Method: PUT
+- Endpoint: `/api/approvals/{id}`
+- Hasil: Berhasil memperbarui data persetujuan dengan status 200 OK.
+
+![Update Persetujuan](screenshots/55-approvals-update.png)
+
+### 11.5 Menghapus Persetujuan
+- Method: DELETE
+- Endpoint: `/api/approvals/{id}`
+- Hasil: Berhasil menghapus data persetujuan dengan status 200 OK.
+
+![Hapus Persetujuan](screenshots/56-approvals-destroy.png)
+
+### 11.6 Pengujian Validasi Persetujuan
+- Method: POST
+- Endpoint: `/api/approvals`
+- Hasil: Sistem menolak data yang tidak sesuai aturan validasi dengan status 422 Unprocessable Content.
+
+![Validasi Persetujuan](screenshots/57-approvals-validation.png)
+
+### 11.7 Pengujian Data Persetujuan Tidak Ditemukan
+- Method: GET
+- Endpoint: `/api/approvals/999`
+- Hasil: Sistem mengembalikan status 404 Not Found ketika data persetujuan tidak ditemukan.
+
+![Persetujuan Tidak Ditemukan](screenshots/58-approvals-not-found.png)
+
+
+
+## 12. Kesimpulan
 
 Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport, middleware role, serta CRUD jenis cuti dan pengajuan cuti berhasil berjalan sesuai skenario. Sistem dapat melakukan penambahan, pengambilan, perubahan, dan penghapusan data, serta menolak data yang tidak memenuhi ketentuan validasi.
