@@ -154,6 +154,64 @@ Status: 404 Not Found
 
 ![Leave Type Not Found](screenshots/26-leave-types-not-found.png)
 
-## 8. Kesimpulan
+## 8. Pengujian CRUD Pengajuan Cuti (`leave_requests`)
 
-Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport dan middleware role berhasil berjalan sesuai skenario. Pengguna dapat mengakses endpoint sesuai role masing-masing, sedangkan akses ke endpoint dengan role yang tidak sesuai ditolak oleh sistem.
+### 8.1 Mengambil Semua Data Pengajuan Cuti
+Method: GET  
+Endpoint: `/api/leave-requests`  
+Status: 200 OK
+
+![Get Leave Requests](screenshots/27-leave-requests-index.png)
+
+### 8.2 Menambahkan Pengajuan Cuti
+Method: POST  
+Endpoint: `/api/leave-requests`  
+Status: 201 Created
+
+![Store Leave Request](screenshots/28-leave-requests-store.png)
+
+### 8.3 Mengambil Data Berdasarkan ID
+Method: GET  
+Endpoint: `/api/leave-requests/{id}`  
+Status: 200 OK
+
+![Show Leave Request](screenshots/29-leave-requests-show.png)
+
+### 8.4 Memperbarui Pengajuan Cuti
+Method: PUT  
+Endpoint: `/api/leave-requests/{id}`  
+Status: 200 OK
+
+![Update Leave Request](screenshots/30-leave-requests-update.png)
+
+### 8.5 Menghapus Pengajuan Cuti
+Method: DELETE  
+Endpoint: `/api/leave-requests/{id}`  
+Status: 200 OK
+
+![Delete Leave Request](screenshots/31-leave-requests-destroy.png)
+
+### 8.6 Validasi Tanggal dan Alasan Pengajuan
+Method: POST  
+Endpoint: `/api/leave-requests`  
+Status: 422 Unprocessable Entity
+
+![Validation Date and Reason](screenshots/32-leave-requests-validation-date-reason.png)
+
+### 8.7 Validasi Foreign Key
+Method: POST  
+Endpoint: `/api/leave-requests`  
+Status: 422 Unprocessable Entity
+
+![Validation Foreign Keys](screenshots/33-leave-requests-validation-foreign-keys.png)
+
+### 8.8 Data Pengajuan Cuti Tidak Ditemukan
+Method: GET  
+Endpoint: `/api/leave-requests/999`  
+Status: 404 Not Found
+
+![Leave Request Not Found](screenshots/34-leave-requests-not-found.png)
+
+## 9. Kesimpulan
+
+Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport, middleware role, serta CRUD jenis cuti dan pengajuan cuti berhasil berjalan sesuai skenario. Sistem dapat melakukan penambahan, pengambilan, perubahan, dan penghapusan data, serta menolak data yang tidak memenuhi ketentuan validasi.

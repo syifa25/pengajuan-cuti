@@ -4,6 +4,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LeaveTypeController;
+use App\Http\Controllers\Api\LeaveRequestController;
+
+Route::apiResource('leave-requests', LeaveRequestController::class);
 
 Route::apiResource('leave-types', LeaveTypeController::class);
 
