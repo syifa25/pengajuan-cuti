@@ -6,6 +6,9 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LeaveTypeController;
 use App\Http\Controllers\Api\LeaveRequestController;
 use App\Http\Controllers\Api\LeaveBalanceController;
+use App\Http\Controllers\Api\HolidayController;
+
+Route::apiResource('holidays', HolidayController::class);
 
 Route::apiResource('leave-balances', LeaveBalanceController::class);
 
