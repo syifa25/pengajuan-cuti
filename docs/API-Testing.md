@@ -212,6 +212,71 @@ Status: 404 Not Found
 
 ![Leave Request Not Found](screenshots/34-leave-requests-not-found.png)
 
-## 9. Kesimpulan
+## 9. Pengujian CRUD Jatah Cuti (`leave_balances`)
+
+### 9.1 Mengambil Semua Data Jatah Cuti
+Method: GET  
+Endpoint: `/api/leave-balances`  
+Status: 200 OK  
+
+![Get Leave Balances](screenshots/35-leave-balances-index.png)
+
+### 9.2 Menambahkan Jatah Cuti
+Method: POST  
+Endpoint: `/api/leave-balances`  
+Status: 201 Created  
+
+![Store Leave Balance](screenshots/36-leave-balances-store.png)
+
+### 9.3 Mengambil Data Berdasarkan ID
+Method: GET  
+Endpoint: `/api/leave-balances/{id}`  
+Status: 200 OK  
+
+![Show Leave Balance](screenshots/37-leave-balances-show.png)
+
+### 9.4 Memperbarui Jatah Cuti
+Method: PUT  
+Endpoint: `/api/leave-balances/{id}`  
+Status: 200 OK  
+
+![Update Leave Balance](screenshots/38-leave-balances-update.png)
+
+### 9.5 Menghapus Jatah Cuti
+Method: DELETE  
+Endpoint: `/api/leave-balances/{id}`  
+Status: 200 OK  
+
+![Delete Leave Balance](screenshots/39-leave-balances-destroy.png)
+
+### 9.6 Validasi Input
+Method: POST  
+Endpoint: `/api/leave-balances`  
+Status: 422 Unprocessable Entity  
+
+![Validation Leave Balance](screenshots/40-leave-balances-validation.png)
+
+### 9.7 Validasi Foreign Key
+Method: POST  
+Endpoint: `/api/leave-balances`  
+Status: 422 Unprocessable Entity  
+
+![Validation Foreign Keys](screenshots/41-leave-balances-validation-foreign-keys.png)
+
+### 9.8 Data Jatah Cuti Tidak Ditemukan
+Method: GET  
+Endpoint: `/api/leave-balances/999`  
+Status: 404 Not Found  
+
+![Leave Balance Not Found](screenshots/42-leave-balances-not-found.png)
+
+### 9.9 Duplikasi Jatah Cuti
+Method: POST  
+Endpoint: `/api/leave-balances`  
+Status: 422 Unprocessable Entity  
+
+![Duplicate Leave Balance](screenshots/43-leave-balances-duplicate.png)
+
+## 10. Kesimpulan
 
 Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport, middleware role, serta CRUD jenis cuti dan pengajuan cuti berhasil berjalan sesuai skenario. Sistem dapat melakukan penambahan, pengambilan, perubahan, dan penghapusan data, serta menolak data yang tidak memenuhi ketentuan validasi.
