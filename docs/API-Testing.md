@@ -277,6 +277,64 @@ Status: 422 Unprocessable Entity
 
 ![Duplicate Leave Balance](screenshots/43-leave-balances-duplicate.png)
 
-## 10. Kesimpulan
+## 10. Pengujian CRUD Hari Libur (`holidays`)
+
+### 10.1 Menambahkan Hari Libur
+Method: POST  
+Endpoint: `/api/holidays`  
+Status: 201 Created  
+
+![Store Holiday](screenshots/44-holidays-store.png)
+
+### 10.2 Mengambil Data Hari Libur
+Method: GET  
+Endpoint: `/api/holidays`  
+Status: 200 OK  
+
+![Show Holiday](screenshots/45-holidays-show.png)
+
+### 10.3 Memperbarui Hari Libur
+Method: PUT  
+Endpoint: `/api/holidays/{id}`  
+Status: 200 OK  
+
+![Update Holiday](screenshots/46-holidays-update.png)
+
+### 10.4 Menghapus Hari Libur
+Method: DELETE  
+Endpoint: `/api/holidays/{id}`  
+Status: 200 OK  
+
+![Delete Holiday](screenshots/47-holidays-destroy.png)
+
+### 10.5 Validasi Input Kosong
+Method: POST  
+Endpoint: `/api/holidays`  
+Status: 422 Unprocessable Entity  
+
+![Holiday Empty Validation](screenshots/48-holidays-validation-empty.png)
+
+### 10.6 Validasi Format Tanggal
+Method: POST  
+Endpoint: `/api/holidays`  
+Status: 422 Unprocessable Entity  
+
+![Holiday Date Validation](screenshots/49-holidays-validation-date.png)
+
+### 10.7 Validasi Nama Hari Libur
+Method: POST  
+Endpoint: `/api/holidays`  
+Status: 422 Unprocessable Entity  
+
+![Holiday Name Validation](screenshots/50-holidays-validation-name.png)
+
+### 10.8 Data Hari Libur Tidak Ditemukan
+Method: GET  
+Endpoint: `/api/holidays/999`  
+Status: 404 Not Found  
+
+![Holiday Not Found](screenshots/51-holidays-not-found.png)
+
+## 11. Kesimpulan
 
 Berdasarkan pengujian menggunakan Postman, fitur autentikasi Laravel Passport, middleware role, serta CRUD jenis cuti dan pengajuan cuti berhasil berjalan sesuai skenario. Sistem dapat melakukan penambahan, pengambilan, perubahan, dan penghapusan data, serta menolak data yang tidak memenuhi ketentuan validasi.
